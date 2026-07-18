@@ -2316,7 +2316,7 @@ class ModkitPlugin {
     }
     createMstr(char) {
         // @ts-ignore
-        const _game = window.unityInstance || game;
+        const _game = window.unityInstance || window.unityGameInstance || game;
         const charArray = new TextEncoder().encode(char);
         const nullTerminatedArray = new Uint8Array(charArray.length + 1);
         nullTerminatedArray.set(charArray);
@@ -2363,7 +2363,7 @@ class ValueWrapper {
     getClassName() {
         try {
             // @ts-ignore
-            const _game = window.unityInstance || game;
+            const _game = window.unityInstance ||window.unityGameInstance|| game;
             const classPtr = new DataView(_game.Module.HEAPU8.slice(this._result, this._result + 4).buffer).getUint32(0, true);
             let classNamePtr = new DataView(_game.Module.HEAPU8.slice(classPtr + 8, classPtr + 12).buffer).getUint32(0, true);
             const classNameReader = new _utils_binary__WEBPACK_IMPORTED_MODULE_6__.BinaryReader(_game.Module.HEAPU8.slice(classNamePtr, classNamePtr + 128).buffer);
@@ -2375,7 +2375,7 @@ class ValueWrapper {
     }
     readField(offset, type) {
         // @ts-ignore
-        const _game = window.unityInstance || game;
+        const _game = window.unityInstance || window.unityGameInstance || game;
         const valAddress = this._result + offset;
         let valArray = _game.Module.HEAPU8.slice(valAddress, valAddress + 4);
         const reader = new _utils_binary__WEBPACK_IMPORTED_MODULE_6__.BinaryReader(valArray.buffer);
@@ -2398,7 +2398,7 @@ class ValueWrapper {
     }
     writeField(offset, type, value) {
         // @ts-ignore
-        const _game = window.unityInstance || game;
+        const _game = window.unityInstance || window.unityGameInstance|| game;
         let size = _extras__WEBPACK_IMPORTED_MODULE_7__.dataTypeSizes[type];
         const writer = new _utils_binary__WEBPACK_IMPORTED_MODULE_6__.BinaryWriter(new ArrayBuffer(size));
         if (value instanceof ValueWrapper)
@@ -2430,7 +2430,7 @@ class ValueWrapper {
     }
     static readUtf16Char(ptr) {
         // @ts-ignore
-        const _game = window.unityInstance || game;
+        const _game = window.unityInstance || window.unityGameInstance|| game;
         let buffer = new Uint16Array(_game.Module.HEAPU8.buffer);
         let offset = ptr / 2; // divide by 2 to convert from byte offset to character offset
         let subarray = [];
